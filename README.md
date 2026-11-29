@@ -95,8 +95,8 @@ SandiSaku/
 
 1. **Clone repository ini:**
    ```bash
-   git clone https://github.com/FLeafs/TA_PROGDAS_HANNAN-RAASYID-NOOR-WIDAD_21120126130052_SandiSaku.git
-   cd TA_PROGDAS_HANNAN-RAASYID-NOOR-WIDAD_21120126130052_SandiSaku
+   git clone https://github.com/FLeafs/TA_PROGDAS_HANNAN-RAASYID-N-W_21120126130052_SandiSaku-Aplikasi-Pengelolaan-dan-Generator-Kata-Sandi.git
+   cd TA_PROGDAS_HANNAN-RAASYID-N-W_21120126130052_SandiSaku-Aplikasi-Pengelolaan-dan-Generator-Kata-Sandi
    ```
 2. **Jalankan aplikasi JavaFX menggunakan Maven:**
    ```bash
