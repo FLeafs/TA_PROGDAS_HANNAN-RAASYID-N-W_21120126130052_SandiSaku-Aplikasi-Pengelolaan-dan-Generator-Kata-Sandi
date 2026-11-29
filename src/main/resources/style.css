@@ -1,0 +1,222 @@
+.app-root {
+    -fx-background-color: #0B0B0D;
+    -fx-font-family: "Google Sans", "Segoe UI", sans-serif;
+}
+
+.main-card {
+    -fx-background-color: #141417;
+    -fx-background-radius: 0;
+    -fx-border-color: #222228;
+    -fx-border-width: 1;
+    -fx-border-radius: 0;
+}
+
+.app-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+.app-subtitle {
+    -fx-text-fill: #8E8E93;
+    -fx-font-size: 12.5px;
+}
+
+.section-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.search-field {
+    -fx-background-color: #1C1C1E;
+    -fx-text-fill: #FFFFFF;
+    -fx-prompt-text-fill: #71717A;
+    -fx-border-color: #2A2A32;
+    -fx-border-width: 1;
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
+    -fx-padding: 7 12;
+    -fx-font-size: 12.5px;
+}
+
+.search-field:focused {
+    -fx-border-color: #AB9FF2;
+}
+
+.empty-label {
+    -fx-text-fill: #71717A;
+    -fx-font-size: 13px;
+}
+
+.account-scroll,
+.account-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.account-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 6;
+}
+
+.account-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #2A2A30;
+    -fx-background-radius: 0;
+}
+
+.account-card {
+    -fx-background-color: #1C1C1E;
+    -fx-background-radius: 0;
+    -fx-padding: 12 14;
+}
+
+.account-card:hover {
+    -fx-background-color: #25252B;
+}
+
+.platform-name {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.username-text {
+    -fx-text-fill: #8E8E93;
+    -fx-font-size: 12px;
+}
+
+.password-dots {
+    -fx-text-fill: #8E8E93;
+    -fx-font-size: 12.5px;
+    -fx-padding: 0 4 0 0;
+}
+
+.btn-action {
+    -fx-background-color: #2A2A32;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 0;
+    -fx-padding: 6 11;
+    -fx-cursor: hand;
+}
+
+.btn-action:hover {
+    -fx-background-color: #363640;
+}
+
+.btn-action-copied {
+    -fx-background-color: rgba(171, 159, 242, 0.22);
+    -fx-text-fill: #AB9FF2;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 0;
+    -fx-padding: 6 11;
+    -fx-cursor: hand;
+}
+
+.btn-primary {
+    -fx-background-color: #AB9FF2;
+    -fx-text-fill: #0F0F10;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 0;
+    -fx-padding: 12 20;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #BEB3FA;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #9486E8;
+}
+
+.btn-secondary {
+    -fx-background-color: #24242A;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 0;
+    -fx-padding: 12 18;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #303038;
+}
+
+.btn-secondary:disabled {
+    -fx-opacity: 0.4;
+    -fx-cursor: default;
+}
+
+.popup-root {
+    -fx-background-color: #0F0F10;
+    -fx-font-family: "Google Sans", "Segoe UI", sans-serif;
+}
+
+.popup-card {
+    -fx-background-color: #18181B;
+    -fx-background-radius: 0;
+    -fx-border-color: #27272A;
+    -fx-border-width: 1;
+    -fx-border-radius: 0;
+}
+
+.popup-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+}
+
+.popup-subtitle {
+    -fx-text-fill: #8E8E93;
+    -fx-font-size: 12px;
+}
+
+.popup-label {
+    -fx-text-fill: #A1A1AA;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.popup-input {
+    -fx-background-color: #121214;
+    -fx-text-fill: #FFFFFF;
+    -fx-prompt-text-fill: #71717A;
+    -fx-border-color: #2C2C32;
+    -fx-border-width: 1;
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
+    -fx-padding: 9 12;
+    -fx-font-size: 13px;
+}
+
+.popup-input:focused {
+    -fx-border-color: #AB9FF2;
+}
+
+.gen-box {
+    -fx-background-color: #141417;
+    -fx-background-radius: 0;
+    -fx-border-color: #27272A;
+    -fx-border-width: 1;
+    -fx-border-radius: 0;
+}
+
+.btn-danger {
+    -fx-background-color: rgba(235, 87, 87, 0.16);
+    -fx-text-fill: #F85149;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 0;
+    -fx-padding: 10 18;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: rgba(235, 87, 87, 0.26);
+}
