@@ -1,0 +1,40 @@
+# Dokumentasi pribadi, PDF modul, riset, dan pengujian agent.
+# Slash awal berarti folder support yang berada di root repository.
+/support/
+
+# Hasil build Java / Maven
+/target/
+/build/
+/out/
+/bin/
+*.class
+
+# IDE / editor
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS / temporary
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+*~
+
+# Berkas rahasia; jangan masukkan kredensial sungguhan ke repository
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# CATATAN:
+# Jangan mengabaikan semua file *.md: README.md project mungkin perlu di-commit.
+# Folder support/ sudah mencakup support/*.md, support/research/, support/test/,
+# dan support/modul/ secara rekursif.
