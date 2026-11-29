@@ -1,4 +1,4 @@
-package org.example;
+package id.frostyice.sandisaku;
 
 import java.util.Random;
 

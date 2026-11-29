@@ -1,4 +1,4 @@
-package org.example;
+package id.frostyice.sandisaku;
 
 public class AccountManager {
     public String label;
