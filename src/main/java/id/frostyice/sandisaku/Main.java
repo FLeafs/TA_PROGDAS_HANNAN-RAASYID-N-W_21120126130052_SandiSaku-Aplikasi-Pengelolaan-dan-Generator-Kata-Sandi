@@ -82,7 +82,7 @@ public class Main extends Application {
         addButton.getStyleClass().add("btn-primary");
         addButton.setMaxWidth(Double.MAX_VALUE);
         HBox.setHgrow(addButton, Priority.ALWAYS);
-        addButton.setOnAction(e -> bukaPopupForm(null, -1));
+        addButton.setOnAction(e -> bukaPopupForm(null, -1, false));
 
         undoButton = new Button("Undo");
         undoButton.getStyleClass().add("btn-secondary");
@@ -189,6 +189,8 @@ public class Main extends Application {
         HBox card = new HBox(10);
         card.getStyleClass().add("account-card");
         card.setAlignment(Pos.CENTER_LEFT);
+        card.setCursor(Cursor.HAND);
+        card.setOnMouseClicked(e -> bukaPopupForm(acc, index, true));
 
         Label platformLabel = new Label(acc.getLabel());
         platformLabel.getStyleClass().add("platform-name");
@@ -199,8 +201,6 @@ public class Main extends Application {
 
         VBox infoBox = new VBox(2, platformLabel, userLabel);
         infoBox.setAlignment(Pos.CENTER_LEFT);
-        infoBox.setCursor(Cursor.HAND);
-        infoBox.setOnMouseClicked(e -> bukaPopupForm(acc, index));
 
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
@@ -228,7 +228,7 @@ public class Main extends Application {
 
         Button editBtn = new Button("Edit");
         editBtn.getStyleClass().add("btn-action");
-        editBtn.setOnAction(e -> bukaPopupForm(acc, index));
+        editBtn.setOnAction(e -> bukaPopupForm(acc, index, false));
 
         HBox actionBox = new HBox(6, passwordLabel, copyBtn, editBtn);
         actionBox.setAlignment(Pos.CENTER_RIGHT);
@@ -258,11 +258,13 @@ public class Main extends Application {
     }
 
     // Membuka jendela popup modal untuk menambah, mengedit, atau menghapus akun
-    private void bukaPopupForm(AccountManager akunEdit, int indeks) {
+
+    private void bukaPopupForm(AccountManager akunEdit, int indeks, boolean viewOnly) {
         boolean modeEdit = (akunEdit != null && indeks >= 0);
 
         Stage popupStage = new Stage();
-        popupStage.setTitle(modeEdit ? "Edit Akun - " + akunEdit.getLabel() : "Tambah Akun Baru");
+        popupStage.setTitle((viewOnly && modeEdit) ? "Detail Akun - " + akunEdit.getLabel()
+                : (modeEdit ? "Edit Akun - " + akunEdit.getLabel() : "Tambah Akun Baru"));
         popupStage.initModality(Modality.APPLICATION_MODAL);
         popupStage.initOwner(primaryStage);
         popupStage.setResizable(false);
@@ -270,31 +272,37 @@ public class Main extends Application {
             popupStage.getIcons().add(appIcon);
         }
 
-        Label judulPopup = new Label(modeEdit ? "Detail & Edit Akun" : "Tambah Akun Baru");
+        Label judulPopup = new Label(viewOnly ? "Detail Akun" : (modeEdit ? "Detail & Edit Akun" : "Tambah Akun Baru"));
         judulPopup.getStyleClass().add("popup-title");
 
-        Label subPopup = new Label(modeEdit
-                ? "Ubah, lihat sandi, atau hapus data akun yang dipilih."
-                : "Masukkan detail akun atau gunakan generator sandi.");
+        Label subPopup = new Label(viewOnly
+                ? "Lihat informasi dan kata sandi akun yang tersimpan."
+                : (modeEdit
+                        ? "Ubah, lihat sandi, atau hapus data akun yang dipilih."
+                        : "Masukkan detail akun atau gunakan generator sandi."));
         subPopup.getStyleClass().add("popup-subtitle");
         VBox headerPopup = new VBox(3, judulPopup, subPopup);
 
         TextField txtLabel = new TextField(modeEdit ? akunEdit.getLabel() : "");
         txtLabel.setPromptText("Contoh: Google, GitHub");
         txtLabel.getStyleClass().add("popup-input");
+        txtLabel.setEditable(!viewOnly);
 
         TextField txtUsername = new TextField(modeEdit ? akunEdit.getUsername() : "");
         txtUsername.setPromptText("Email atau @username");
         txtUsername.getStyleClass().add("popup-input");
+        txtUsername.setEditable(!viewOnly);
 
         PasswordField txtPassword = new PasswordField();
         txtPassword.setPromptText("Kata sandi");
         txtPassword.getStyleClass().add("popup-input");
+        txtPassword.setEditable(!viewOnly);
         if (modeEdit) txtPassword.setText(akunEdit.getPassword());
 
         TextField txtPasswordTeks = new TextField();
         txtPasswordTeks.setPromptText("Kata sandi");
         txtPasswordTeks.getStyleClass().add("popup-input");
+        txtPasswordTeks.setEditable(!viewOnly);
         txtPasswordTeks.setManaged(false);
         txtPasswordTeks.setVisible(false);
         if (modeEdit) txtPasswordTeks.setText(akunEdit.getPassword());
@@ -387,8 +395,8 @@ public class Main extends Application {
                 tampilkanAlert(Alert.AlertType.WARNING, "Peringatan", "Panjang sandi harus berupa angka!");
                 return;
             }
-            if (pjg < 4 || pjg > 64) {
-                tampilkanAlert(Alert.AlertType.WARNING, "Peringatan", "Panjang sandi harus antara 4 hingga 64 karakter.");
+            if (pjg < 8 || pjg > 64) {
+                tampilkanAlert(Alert.AlertType.WARNING, "Peringatan", "Panjang sandi harus antara 8 hingga 64 karakter.");
                 return;
             }
             if (!chkBesar.isSelected() && !chkKecil.isSelected() && !chkAngka.isSelected() && !chkSimbol.isSelected()) {
@@ -429,7 +437,7 @@ public class Main extends Application {
                     tampilkanAlert(Alert.AlertType.WARNING, "Peringatan", "Semua kolom wajib diisi!");
                     return;
                 }
-                simpanSnapshotUndo();
+//                simpanSnapshotUndo();
                 akunEdit.setLabel(l);
                 akunEdit.setUsername(u);
                 akunEdit.setPassword(p);
@@ -457,7 +465,7 @@ public class Main extends Application {
                     tampilkanAlert(Alert.AlertType.WARNING, "Peringatan", "Semua kolom wajib diisi!");
                     return;
                 }
-                simpanSnapshotUndo();
+//                simpanSnapshotUndo();
                 daftarAkun.push(new AccountManager(l, u, p));
                 renderAccountList();
                 popupStage.close();
@@ -471,10 +479,25 @@ public class Main extends Application {
                 buatPopupLabel("Platform"), txtLabel,
                 buatPopupLabel("Username"), txtUsername,
                 buatPopupLabel("Kata Sandi"), txtPassword, txtPasswordTeks,
-                barisInfoPass,
-                boxGen,
-                barisAksi
+                barisInfoPass
         );
+        if (!viewOnly) {
+            layoutPopup.getChildren().addAll(boxGen, barisAksi);
+        } else {
+            HBox closeAksi = new HBox(10);
+            closeAksi.setAlignment(Pos.CENTER);
+            closeAksi.setPadding(new Insets(6, 0, 0, 0));
+
+            Button btnClose = new Button("Close");
+            btnClose.getStyleClass().add("btn-primary");
+            btnClose.setMaxWidth(Double.MAX_VALUE);
+            HBox.setHgrow(btnClose, Priority.ALWAYS);
+            btnClose.setPadding(new Insets(10, 22, 10, 22));
+            btnClose.setOnAction(e -> popupStage.close());
+
+            closeAksi.getChildren().add(btnClose);
+            layoutPopup.getChildren().add(closeAksi);
+        }
         layoutPopup.setPadding(new Insets(20));
         layoutPopup.getStyleClass().add("popup-card");
 
@@ -482,7 +505,7 @@ public class Main extends Application {
         popupRoot.setPadding(new Insets(12));
         popupRoot.getStyleClass().add("popup-root");
 
-        Scene popupScene = new Scene(popupRoot, 420, 560);
+        Scene popupScene = new Scene(popupRoot, 420, viewOnly ? 410 : 560);
         popupScene.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
         popupStage.setScene(popupScene);
         popupStage.showAndWait();
